@@ -31,7 +31,9 @@ on init
 
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
-    wait /sys/class/udc/${ro.boot.usbcontroller} 1
+    # The UDC shows up a few seconds after init starts, and fastbootd binds the gadget only once
+    # when it is booted into directly. Hold the rest of init back until it exists (at most 5 s).
+    wait /sys/class/udc/${ro.boot.usbcontroller} 5
 
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
