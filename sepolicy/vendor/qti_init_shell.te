@@ -11,3 +11,6 @@ allow vendor_qti_init_shell sysfs_lru_gen_enabled:file rw_file_perms;
 allow vendor_qti_init_shell vendor_sysfs_scsi_target:file rw_file_perms;
 allow vendor_qti_init_shell vendor_sysfs_qdss_dev:file rw_file_perms;
 get_prop(vendor_qti_init_shell, vendor_qc_aon_prop)
+
+# The init script creates the CoreSight STM policy directory in configfs.
+allow vendor_qti_init_shell configfs:dir create_dir_perms;

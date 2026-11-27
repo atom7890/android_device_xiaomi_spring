@@ -33,3 +33,9 @@ genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform
 
 # The camera service writes the torch LED brightness (0 off, 1 low, 2 high).
 genfscon sysfs /devices/virtual/leds/led:torch/brightness u:object_r:sysfs_torch_led:s0
+
+# The camera service owns the torch LED node; system_server (InputReader) reads its max_brightness.
+genfscon sysfs /devices/virtual/leds/led:torch/max_brightness u:object_r:sysfs_torch_led:s0
+
+# init.qcom.rc limits the discard size of the UFS disk.
+genfscon sysfs /devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/discard_max_bytes u:object_r:vendor_sysfs_scsi_target:s0

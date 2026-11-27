@@ -2,3 +2,6 @@ binder_call(system_server, vendor_hal_displayfeature_xiaomi_default)
 
 # IR
 allow system_server lirc_device:chr_file rw_file_perms;
+
+# InputReader reads the max_brightness of every LED.
+allow system_server sysfs_torch_led:file r_file_perms;
