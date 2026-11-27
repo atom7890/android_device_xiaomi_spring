@@ -130,6 +130,10 @@ on early-boot
     chown system system /mnt/vendor/persist/data/pfm/licenses/store_4
     chmod 0664 /mnt/vendor/persist/data/pfm/licenses/store_4
 
+    # Torch LED brightness (0 off, 1 low, 2 high), written by the camera service
+    chown cameraserver camera /sys/class/leds/led:torch/brightness
+    chmod 0660 /sys/class/leds/led:torch/brightness
+
 on boot
     chown bluetooth bluetooth /sys/module/bluetooth_power/parameters/power
     chown bluetooth net_bt /sys/class/rfkill/rfkill0/type

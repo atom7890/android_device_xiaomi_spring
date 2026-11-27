@@ -117,6 +117,9 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti.recovery
 
 # Camera
+# Torch strength (low and high) for the camera service
+$(call soong_config_set,libcameraservice,ext_lib,//$(LOCAL_PATH):libcameraservice_ext_lib_spring)
+
 PRODUCT_PACKAGES += \
     libcamera2ndk_vendor
 

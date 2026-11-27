@@ -1,0 +1,21 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Torch strength for the camera service (low and high). The camera service looks for this
+// library through the libcameraservice ext_lib soong config, see device.mk.
+cc_library_static {
+    name: "libcameraservice_ext_lib_spring",
+    srcs: [
+        "CameraProviderExtension.cpp",
+    ],
+    shared_libs: [
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}
