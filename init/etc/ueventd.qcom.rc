@@ -616,3 +616,8 @@ subsystem mem_buf_vm
 
 # Battery
 /sys/class/qcom-battery                                 input_suspend                   0660    system  system
+
+# Display feature node. The vendor init rc chowns /dev/mi_display/disp_feature, but
+# on this kernel the node appears as /dev/disp_feature, so set the owner here.
+/dev/disp_feature                                       0664    system  system
+/dev/mi_display/disp_feature                            0664    system  system
