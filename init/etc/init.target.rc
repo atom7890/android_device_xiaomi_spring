@@ -62,15 +62,6 @@
 
 import /vendor/etc/init/hw/init.qti.kernel.rc
 
-on early-init && property:ro.boot.hwc=Global
-    setprop ro.power.profile bat_6000
-
-on early-init && property:ro.boot.hwc=CN
-    setprop ro.power.profile bat_6310
-
-on early-init && property:ro.boot.hwc=India
-    setprop ro.power.profile bat_6310
-
 on early-init
     write /proc/sys/kernel/printk_devkmsg ratelimited
     export MEMTAG_OPTIONS off
