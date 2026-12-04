@@ -72,8 +72,6 @@
 # MiThermal
 /sys/class/thermal/thermal_message/flash_state u:object_r:sys_thermal_flash_state:s0
 /sys/devices/virtual/thermal/thermal_message/flash_state u:object_r:sys_thermal_flash_state:s0
-/sys/class/thermal/thermal_message/torch_real_level u:object_r:sys_thermal_torch_real_level:s0
-/sys/devices/virtual/thermal/thermal_message/torch_real_level u:object_r:sys_thermal_torch_real_level:s0
 /(vendor|system/vendor)/bin/mi_thermald u:object_r:mi_thermald_exec:s0
 /data/vendor/thermal(/.*)? u:object_r:thermal_data_file:s0
 /sys/devices/virtual/thermal/thermal_message/wifi_limit u:object_r:sys_thermal_wifi_limit:s0
@@ -84,7 +82,6 @@
 
 # Mac Address
 /data/vendor/mac_addr(/.*)? u:object_r:vendor_mac_vendor_data_file:s0
-/vendor/bin/nv_mac u:object_r:vendor_wcnss_service_exec:s0
 
 # Touch
 /dev/xiaomi-touch u:object_r:touchfeature_device:s0
@@ -100,7 +97,6 @@
 
 # Wakeup statistics read by system_suspend: keep the sysfs_wakeup label through init restorecon.
 /sys/devices/platform/soc/soc:fpc1020/wakeup(/.*)? u:object_r:sysfs_wakeup:s0
-/sys/devices/platform/soc/soc:wifi_ant_check/wakeup(/.*)? u:object_r:sysfs_wakeup:s0
 /sys/devices/platform/soc/4cc0000\.qcom,qupv3_1_geni_se/4c90000\.i2c/i2c-1/1-0028/wakeup(/.*)? u:object_r:sysfs_wakeup:s0
 /sys/devices/platform/soc/a400000\.remoteproc-adsp/wakeup(/.*)? u:object_r:sysfs_wakeup:s0
 /sys/devices/platform/soc/a400000\.remoteproc-adsp/remoteproc/remoteproc0/a400000\.remoteproc-adsp:glink-edge/a400000\.remoteproc-adsp:glink-edge\.adsp_apps\.-1\.-1/wakeup(/.*)? u:object_r:sysfs_wakeup:s0
